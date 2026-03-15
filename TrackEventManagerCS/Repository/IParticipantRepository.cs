@@ -5,5 +5,5 @@ using Domain;
 
 public interface IParticipantRepository : IRepository<int, Participant>
 {
-    IEnumerable<Participant> FindByEventAndAgeGroup(int eventId, AgeGroup ageGroup);
+    IEnumerable<Participant> FindByEventAndAgeGroup(int eventId, int minAge, int maxAge);
 }

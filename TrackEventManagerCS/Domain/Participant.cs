@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 public class Participant: Entity<int>
 {
-    private string NationalID { get; set; }
+    public string NationalID { get; set; }
     public string Name { get; set; }
     public int Age { get; set; }
     public List<Registration> Registrations { get; set; }

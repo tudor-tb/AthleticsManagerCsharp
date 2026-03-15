@@ -5,5 +5,5 @@ using Domain;
 
 public interface ITrackEventRepository : IRepository<int, TrackEvent>
 {
-    IEnumerable<TrackEvent> FindByAgeGroup(AgeGroup ageGroup);
+    IEnumerable<TrackEvent> FindByAgeGroup(int minAge, int maxAge);
 }
