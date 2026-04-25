@@ -1,6 +1,10 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrackEventManagerCS", "TrackEventManagerCS\TrackEventManagerCS.csproj", "{3A205B81-6F45-489A-A0FE-EE38EB41BD7D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AthleticsClient", "AthleticsClient\AthleticsClient.csproj", "{3A205B81-6F45-489A-A0FE-EE38EB41BD7D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AthleticsModel", "AthleticsModel\AthleticsModel.csproj", "{3C82D8A0-A325-4772-A043-858141641F10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AthleticsServer", "AthleticsServer\AthleticsServer.csproj", "{753F7C61-6353-487E-A3EA-078D043194D2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +16,13 @@ Global
 		{3A205B81-6F45-489A-A0FE-EE38EB41BD7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3A205B81-6F45-489A-A0FE-EE38EB41BD7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3A205B81-6F45-489A-A0FE-EE38EB41BD7D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C82D8A0-A325-4772-A043-858141641F10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C82D8A0-A325-4772-A043-858141641F10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C82D8A0-A325-4772-A043-858141641F10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C82D8A0-A325-4772-A043-858141641F10}.Release|Any CPU.Build.0 = Release|Any CPU
+		{753F7C61-6353-487E-A3EA-078D043194D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{753F7C61-6353-487E-A3EA-078D043194D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{753F7C61-6353-487E-A3EA-078D043194D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{753F7C61-6353-487E-A3EA-078D043194D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
