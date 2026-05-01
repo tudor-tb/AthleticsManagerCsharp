@@ -18,8 +18,11 @@
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="Grpc.AspNetCore" Version="2.80.0-pre1" />
       <PackageReference Include="log4net" Version="3.3.0" />
       <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0-preview.3.26207.106" />
     </ItemGroup>
-
+    <ItemGroup>
+        <Protobuf Include="contract.proto" GrpcServices="Server" />
+    </ItemGroup>
 </Project>

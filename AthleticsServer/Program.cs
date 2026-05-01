@@ -6,6 +6,10 @@ using AthleticsServer.Server;
 using AthleticsServer.Service;
 using log4net;
 using log4net.Config;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+
 namespace AthleticsServer
 {
     internal static class Program
@@ -13,40 +17,24 @@ namespace AthleticsServer
         private static readonly ILog log = LogManager.GetLogger(typeof(Program));
     
         [STAThread]
-        static void Main()
+        public static void Main(String[] args)
         {
-            XmlConfigurator.Configure();
-            log.Info("Pornire server...");
-
             string connectionString = ConfigurationManager.ConnectionStrings["TrackEventDB"]?.ConnectionString;
-
-            if (string.IsNullOrEmpty(connectionString))
+            var builder = WebApplication.CreateBuilder(args);
+            builder.WebHost.ConfigureKestrel(options =>
             {
-                log.Error("Nu s-a gasit connection string-ul 'TrackEventDB' in App.config!");
-                Console.WriteLine("EROARE: Baza de date nu este configurata. Serverul se va inchide.");
-                Console.ReadLine();
-                return; 
-            }
-
-            log.Info($"Conectat la DB cu: {connectionString}");
-
-            try
-            {
-                var userRepo = new UserRepository(connectionString);
-                var eventRepo = new TrackEventRepository(connectionString);
-                var participantRepo = new ParticipantRepository(connectionString);
-                var registrationRepo = new RegistrationRepository(connectionString);
-
-                IAthleticsServices service = new AthleticsService(userRepo, eventRepo, participantRepo, registrationRepo);
-                AbstractServer server = new AthleticsJsonConcurrentServer("127.0.0.1", 55555, service);
-                server.Start(); 
-            }
-            catch (Exception ex)
-            {
-                log.Fatal("Eroare fatala la pornirea serverului!", ex);
-                Console.WriteLine($"A crapat serverul: {ex.Message}");
-                Console.ReadLine();
-            }
+                options.ListenLocalhost(5000, o => o.Protocols = Microsoft.AspNetCore.Server.Kestrel.Core.HttpProtocols.Http2);
+            });
+            builder.Services.AddGrpc();
+            builder.Services.AddSingleton<IUserRepository>(provider => new UserRepository(connectionString)); 
+            builder.Services.AddSingleton<ITrackEventRepository>(provider => new TrackEventRepository(connectionString));
+            builder.Services.AddSingleton<IParticipantRepository>(provider => new ParticipantRepository(connectionString));
+            builder.Services.AddSingleton<IRegistrationRepository>(provider => new RegistrationRepository(connectionString));
+            builder.Services.AddSingleton<IAthleticsServices, AthleticsService>();
+            var app = builder.Build();
+            app.MapGrpcService<AthleticsGrpcServiceImpl>();
+            app.MapGet("/", () => "Serverul gRPC de Atletism ruleaza! Clientii se pot conecta.");
+            app.Run();
         }
     }
 }

@@ -1,0 +1,93 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "AthleticsServer.grpc";
+option java_package = "mpp.grpc";
+option java_multiple_files = true;
+
+enum ProtoRequestType {
+  LOGIN = 0;
+  LOGOUT = 1;
+  GET_ALL_EVENTS = 2;
+  GET_PARTICIPANTS = 3;
+  REGISTER_PARTICIPANT = 4;
+  ADD_EVENT = 5;
+  REMOVE_EVENT = 6;
+  GET_REGISTRATION_COUNT_PARTICIPANT = 7;
+  GET_REGISTRATION_COUNT_EVENT = 8;
+  GET_EVENTS_BY_AGE_GROUP = 9;
+  FIND_PARTICIPANT = 10;
+  GET_EVENT_FOR_AGE = 11;
+}
+
+enum ProtoResponseType {
+  OK = 0;
+  ERROR = 1;
+  UPDATE = 2;
+}
+
+message ProtoUser {
+  int32 id = 1; 
+  string username = 2;
+  string password = 3;
+}
+
+message ProtoTrackEvent {
+  int32 id = 1; 
+  string name = 2;
+  int32 distance = 3;
+  int32 minAge = 4;
+  int32 maxAge = 5;
+}
+
+message ProtoParticipant {
+  int32 id = 1; 
+  string nationalID = 2; 
+  string name = 3;
+  int32 age = 4;
+}
+
+message ProtoRegistration {
+  int32 id = 1; 
+  ProtoParticipant participant = 2;
+  ProtoTrackEvent trackEvent = 3;
+  string registrationDate = 4; 
+}
+
+message Request {
+  ProtoRequestType type = 1;
+  ProtoUser user = 2;
+  string username = 3;
+  string password = 4;
+  int32 eventId = 5;
+  int32 minAge = 6;
+  int32 maxAge = 7;
+  string name = 8;
+  string nationalID = 9;
+  int32 age = 10;
+  ProtoTrackEvent trackEvent = 11;
+
+  repeated ProtoTrackEvent selectedEvents = 12;
+
+  string eventName = 13;
+  int32 participantId = 14;
+}
+
+message Response {
+  ProtoResponseType type = 1;
+  string errorMessage = 2;
+  ProtoTrackEvent trackEvent = 3;
+  ProtoUser user = 4;
+
+  repeated ProtoTrackEvent events = 5;
+  repeated ProtoParticipant participants = 6;
+
+  int32 count = 7;
+  ProtoParticipant participant = 8;
+}
+
+service AthleticsService {
+
+  rpc SendRequest (Request) returns (Response);
+
+  rpc SubscribeToUpdates (ProtoUser) returns (stream Response);
+}
