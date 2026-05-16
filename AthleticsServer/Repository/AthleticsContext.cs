@@ -19,7 +19,7 @@ public class AthleticsContext : DbContext
     {
         if (!optionsBuilder.IsConfigured)
         {
-            string connectionString = ConfigurationManager.ConnectionStrings["TrackEventDB"]?.ConnectionString;
+            string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["TrackEventDB"]?.ConnectionString;
             optionsBuilder.UseSqlite(connectionString);
             optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
         }

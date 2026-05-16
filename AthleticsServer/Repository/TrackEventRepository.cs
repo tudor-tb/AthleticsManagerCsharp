@@ -52,13 +52,22 @@ public class TrackEventRepository : ITrackEventRepository
         using var connection = new SqliteConnection(_connectionString);
         connection.Open();
 
-        using var command = connection.CreateCommand();
-        command.CommandText = "INSERT INTO track_events (name, distance, min_age, max_age) VALUES (@name, @dist, @min, @max)";
-        command.Parameters.AddWithValue("@name", entity.Name);
-        command.Parameters.AddWithValue("@dist", entity.Distance);
-        command.Parameters.AddWithValue("@min", entity.MinAge);
-        command.Parameters.AddWithValue("@max", entity.MaxAge);
-        command.ExecuteNonQuery();
+        using var insertCommand = connection.CreateCommand();
+        insertCommand.CommandText = "INSERT INTO track_events (name, distance, min_age, max_age) VALUES (@name, @dist, @min, @max)";
+        insertCommand.Parameters.AddWithValue("@name", entity.Name);
+        insertCommand.Parameters.AddWithValue("@dist", entity.Distance);
+        insertCommand.Parameters.AddWithValue("@min", entity.MinAge);
+        insertCommand.Parameters.AddWithValue("@max", entity.MaxAge);
+        insertCommand.ExecuteNonQuery();
+        using var selectCommand = connection.CreateCommand();
+        selectCommand.CommandText = "SELECT last_insert_rowid()";
+        var generatedId = selectCommand.ExecuteScalar();
+
+        if (generatedId != null)
+        {
+            entity.Id = Convert.ToInt32(generatedId);
+            log.Info($"Track event added with newly generated ID: {entity.Id}");
+        }
     }
 
     public void Update(TrackEvent entity)
